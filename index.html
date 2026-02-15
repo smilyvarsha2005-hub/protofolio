@@ -1,103 +1,514 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Portfolio</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varsha | Developer Portfolio</title>
 
-        header {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
-        nav {
-            background-color: #444;
-            padding: 10px;
-            text-align: center;
-        }
+<style>
+    
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
 
-        nav a {
-            color: white;
-            margin: 15px;
-            text-decoration: none;
-            font-weight: bold;
-        }
+body{
+    background:linear-gradient(to right,#83e2e2,#FFF0F5);
+    color:#800000;
+    .hero-title{
+    font-family: 'Poppins', sans-serif;
+    font-size:45px;
+}
 
-        nav a:hover {
-            color: yellow;
-        }
+/* Only name changes */
+.my-name{
+    font-family: 'Brush Script MT', serif;
+    font-size:60px;
+    letter-spacing:1px;
+    background: linear-gradient(90deg,#869bb9,#d5a16f);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
 
-        section {
-            padding: 40px;
-            text-align: center;
-        }
+    
+}
 
-        .about, .skills, .projects, .contact {
-            background-color: white;
-            margin: 20px;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px gray;
-        }
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    padding:15px;
+    background:rgba(192, 207, 175, 0.7);
+    text-align:center;
+    z-index:1000;
+}
+nav a{
+    margin:0 15px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+nav a:hover{color:#EE82EE;}
 
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-    </style>
+section{padding:90px 20px;text-align:center;}
+h2{margin-bottom:30px;font-size:32px;color:#ce2080;}
+
+/* HERO */
+.about-text{
+    max-width:850px;
+    margin:30px auto;
+    text-align:center;
+    font-size:20px;
+    line-height:1.8;
+    padding:0 20px;
+    color:#;
+
+    /* fade animation */
+    opacity:0;
+    transform:translateY(40px);
+    animation:fadeUp 2s ease forwards;
+}
+
+/* Fade Up Animation */
+@keyframes fadeUp{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Highlight typing effect */
+.highlight{
+    color:#ff0080;
+    font-weight:bold;
+    position:relative;
+}
+
+/* underline animation */
+.highlight::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0%;
+    height:3px;
+    background:#ff0080;
+    transition:0.5s;
+}
+
+.about-text:hover .highlight::after{
+    width:100%;
+}
+
+/* glow hover effect */
+.about-text:hover{
+    text-shadow:0 0 8px rgba(255,0,128,0.3);
+    transform:scale(1.02);
+    transition:0.4s;
+}
+
+
+.profile-img{
+    width:200px;
+    border-radius:50px;
+    margin:95px auto;
+    display:block;
+
+    /* animation */
+    animation: floatImg 3s ease-in-out infinite;
+    transition: 0.4s;
+}
+
+/* Hover zoom effect */
+.profile-img:hover{
+    transform: scale(1.08) rotate(2deg);
+    box-shadow:0 40px 50px rgba(102, 56, 209, 0.3);
+}
+
+/* Floating animation */
+@keyframes floatImg{
+    0%{
+        transform: translateY(0px);
+    }
+    50%{
+        transform: translateY(-15px);
+    }
+    100%{
+        transform: translateY(0px);
+    }
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 25px;
+    background:#ce2080;
+    color:white;
+    border-radius:25px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.4);
+    margin:20px auto;
+    padding:25px;
+    border-radius:15px;
+    max-width:900px;
+}
+
+/* SKILLS */
+.skills-bar{margin:15px 0;text-align:left;}
+.bar{background:#841dd4;border-bottom-right-radius:20px;overflow:hidden;}
+.bar-fill{height:10px;background:#d1afcf;width:0%;transition:1.5s;}
+
+/* PROJECTS */
+
+
+.project-card{
+    background:white;
+    margin:20px auto;
+    padding:25px;
+    width:60%;
+    border-radius:15px;
+    box-shadow:0 5px 15px #ffb6c1	rgb(, 500, 400)
+    transition:0.4s;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
+.project-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px #ff69b4(70, 80, 90, 0.9);
+}
+.project-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(102,126,234,0.4),transparent);
+    transition:0.6s;
+}
+
+.project-card:hover::before{
+    left:100%;
+}
+
+
+
+/* SOCIAL */
+.social i{font-size:28px;margin:10px;color:#333;}
+.social i:hover{color:#ce2080;}
+
+footer{padding:20px;background:rgba(0,0,0,0.7);color:white;}
+
+/* MODAL */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);justify-content:center;align-items:center;}
+.modal-content{background:white;color:black;padding:20px;border-radius:10px;width:80%;max-width:500px;}
+.close{float:right;cursor:pointer;font-size:20px;}
+
+@media(max-width:768px){
+    .project-grid{flex-direction:column;align-items:center;}
+}
+/* CHAT ICON */
+.chat-icon{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#ce2080;
+    color:white;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    z-index:1000;
+    transition:0.3s;
+}
+.chat-icon:hover{
+    transform:scale(1.1);
+}
+
+/* CHAT BOX */
+.chat-box{
+    position:fixed;
+    bottom:100px;
+    right:25px;
+    width:300px;
+    background:white;
+    border-radius:15px;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    animation:slideUp 0.4s ease;
+}
+
+@keyframes slideUp{
+    from{transform:translateY(50px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+.chat-header{
+    background:#ce2080;
+    color:white;
+    padding:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.chat-body{
+    height:250px;
+    padding:10px;
+    overflow-y:auto;
+    font-size:14px;
+}
+
+.chat-footer{
+    display:flex;
+    border-top:1px solid #eee;
+}
+.chat-footer input{
+    flex:1;
+    border:none;
+    padding:10px;
+    outline:none;
+}
+.chat-footer button{
+    background:#ce2080;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+.user-msg{
+    background:#ffe6f2;
+    padding:8px;
+    border-radius:10px;
+    margin:5px 0;
+    text-align:right;
+}
+.bot-msg{
+    background:#f1f1f1;
+    padding:8px;
+    border-radius:10px;
+    margin:5px 0;
+}
+
+</style>
 </head>
 
 <body>
 
-<header>
-    <h1>My Portfolio</h1>
-    <p>Welcome to my personal website</p>
-</header>
-
 <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+<a href="#home">Home</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+
+
+<a href="#contact">Contact</a>
 </nav>
 
-<section id="about" class="about">
-    <h2>About Me</h2>
-    <p>Hello! I am a Web Developer passionate about creating websites using HTML, CSS, and Java.</p>
+<!-- HOME -->
+<section id="home" class="hero">
+<h1 class="hero-title">
+  <span class="my-name">Bikumandla Varsha</span>
+</h1>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+
+</h1>
+
+<img src="profile.jpeg" class="profile-img" alt="Varsha" width="200px height="150"px style="color: #ce2080 ;">
+
+<p class="about-text">
+  I'm an aspiring <span class="highlight">Java Full Stack Developer</span> 
+  with strong knowledge in Core Java, HTML, CSS, JavaScript, MySQL and Spring Boot.
+  I love building responsive web applications and solving real-world problems.
+</p>
+
+
+<a href="resume.pdf" download class="btn">Download Resume</a>
+</section >
+
+<!-- SKILLS -->
+<section id="skills">
+<h2>My Skills</h2>
+<div class="card">
+    
+
+<div class="skills-bar">
+<p>HTML</p>
+<div class="bar"><div class="bar-fill" data-width="95%"></div></div>
+</div>
+
+<div class="skills-bar">
+<p>CSS</p>
+<div class="bar"><div class="bar-fill" data-width="90%"></div></div>
+</div>
+
+<div class="skills-bar">
+<p>JavaScript</p>
+<div class="bar"><div class="bar-fill" data-width="80%"></div></div>
+</div>
+
+<div class="skills-bar">
+<p>Java</p>
+<div class="bar"><div class="bar-fill" data-width="85%"></div></div>
+</div>
+
+</div>
 </section>
 
-<section id="skills" class="skills">
-    <h2>My Skills</h2>
-    <p>HTML</p>
-    <p>CSS</p>
-    <p>Java</p>
-    <p>Python</p>
+<div class="project-grid">
+    <section id="projects">
+
+<h2>Projects</h2>
+
+<div class="project-card">
+<h3>Student Management System</h3>
+<p>Full stack CRUD web app using Flask & MySQL.</p>
+</div>
+
+<div class="project-card">
+<h3>Weather App</h3>
+<p>Fetches real-time weather using API.</p>
+</div>
+
+<div class="project-card">
+<h3>Expense Tracker</h3>
+<p>Track income & expenses with charts.</p>
+</div>
+
 </section>
 
-<section id="projects" class="projects">
-    <h2>My Projects</h2>
-    <p>Portfolio Website</p>
-    <p>Online Shopping Page</p>
-    <p>Student Management System</p>
+</div>
+
+</div>
 </section>
 
-<section id="contact" class="contact">
-    <h2>Contact Me</h2>
-    <p>Email: yourname@gmail.com</p>
-    <p>Phone: 1234567890</p>
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Me</h2>
+<div class="card">
+<p>Email: smilyvarsha2005@gmail.com</p>
+
+<div class="social">
+    <a href="https://github.com/yourusername" target="_blank">
+        <i class="fab fa-github"></i>
+    </a>
+
+    <a href="https://www.linkedin.com/in/varsha-bikumandla-0109a7305/" target="_blank">
+        <i class="fab fa-linkedin"></i>
+    </a>
+
+    <a href="https://instagram.com/" target="_blank">
+        <i class="fab fa-instagram"></i>
+    </a>
+</div>
+
+</div>
+</div>
 </section>
 
-<footer>
-    <p>© 2026 My Portfolio | All Rights Reserved</p>
-</footer>
+<footer>© 2026 Varsha | All Rights Reserved</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h3 id="modal-title"></h3>
+<p id="modal-desc"></p>
+</div>
+</div>
+
+<script>
+    function toggleChat(){
+    let chat = document.getElementById("chatBox");
+    chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+}
+
+function sendMessage(){
+    let input = document.getElementById("userInput");
+    let message = input.value.trim();
+    if(message === "") return;
+
+    let chatBody = document.getElementById("chatBody");
+
+    // user message
+    chatBody.innerHTML += `<p class="user-msg">${message}</p>`;
+
+    // simple auto replies
+    let reply = "Thanks for your message 😊";
+
+    if(message.toLowerCase().includes("hi") || message.toLowerCase().includes("hello"))
+        reply = "Hello 👋 How can I help you?";
+    else if(message.toLowerCase().includes("resume"))
+        reply = "You can download my resume from the Home section.";
+    else if(message.toLowerCase().includes("skills"))
+        reply = "I know Java, HTML, CSS, JavaScript, MySQL & Spring Boot.";
+    else if(message.toLowerCase().includes("contact"))
+        reply = "You can contact me via email in the Contact section.";
+
+    setTimeout(()=>{
+        chatBody.innerHTML += `<p class="bot-msg">${reply}</p>`;
+        chatBody.scrollTop = chatBody.scrollHeight;
+    },500);
+
+    input.value="";
+}
+
+window.addEventListener("scroll",function(){
+document.querySelectorAll(".bar-fill").forEach(bar=>{
+let rect=bar.getBoundingClientRect();
+if(rect.top<window.innerHeight){
+bar.style.width=bar.getAttribute("data-width");
+}
+});
+});
+
+function openModal(title,desc){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modal-title").innerText=title;
+document.getElementById("modal-desc").innerText=desc;
+}
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+</script>
+<!-- CHATBOT -->
+<div class="chatbot-container">
+
+    <div class="chat-icon" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <h3>Chat with Varsha 🤖</h3>
+            <span onclick="toggleChat()">✖</span>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            <p class="bot-msg">Hi 👋 I'm Varsha's assistant. Ask me anything!</p>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Type message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+</div>
 
 </body>
 </html>
